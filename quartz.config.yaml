@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Quartz 5
+  pageTitle: 🌠 Quartz Custom Base
   pageTitleSuffix: ""
   enableSPA: true
   enablePopovers: true
@@ -8,7 +8,7 @@ configuration:
   analytics:
     provider: plausible
   locale: en-US
-  baseUrl: quartz.jzhao.xyz
+  baseUrl: whoami-whereami.github.io/quartz
   ignorePatterns:
     - private
     - templates
@@ -17,30 +17,30 @@ configuration:
     fontOrigin: googleFonts
     cdnCaching: true
     typography:
-      header: Schibsted Grotesk
-      body: Source Sans Pro
+      header: Noto Sans Korean
+      body: Noto Serif Korean
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#faf8f8"
+        light: "#ffffff"
         lightgray: "#e5e5e5"
-        gray: "#727272"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#587971"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        gray: "#b8b8b8"
+        darkgray: "#2e2e2e"
+        dark: "#000000"
+        secondary: "#8e54e9"
+        tertiary: "#4776e6"
+        highlight: "#ffffff00"
+        textHighlight: "#ff84b488"
       darkMode:
         light: "#161618"
         lightgray: "#393639"
-        gray: "#7f7f7f"
+        gray: "#646464"
         darkgray: "#d4d4d4"
         dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        secondary: "#a67aee"
+        tertiary: "#7b9ced"
+        highlight: "#16161800"
+        textHighlight: "#d26cc888"
   links:
     markdownLinkResolution: shortest
   contentIndex:
@@ -48,7 +48,7 @@ configuration:
     enableRSS: true
 plugins:
   - source: "@quartz-community/created-modified-date"
-    enabled: true
+    enabled: false
     options:
       defaultDateType: modified
       priority:
@@ -86,6 +86,8 @@ plugins:
     enabled: true
     options:
       renderEngine: katex
+      customMacros:
+        \pu: \mathrm
     order: 80
   - source: "@quartz-community/citations"
     enabled: false
@@ -99,7 +101,7 @@ plugins:
   - source: "@quartz-themes/core"
     enabled: false
     options:
-      theme: Tokyo Night
+      theme: tokyo-night
       mode: both
   - source: "@quartz-community/explicit-publish"
     enabled: false
@@ -108,7 +110,7 @@ plugins:
   - source: "@quartz-community/favicon"
     enabled: true
   - source: "@quartz-community/og-image"
-    enabled: true
+    enabled: false
   - source: "@quartz-community/cname"
     enabled: true
   - source: "@quartz-community/canvas-page"
@@ -118,7 +120,7 @@ plugins:
   - source: "@quartz-community/folder-page"
     enabled: true
   - source: "@quartz-community/tag-page"
-    enabled: true
+    enabled: false
   - source: "@quartz-community/explorer"
     enabled: true
     layout:
@@ -129,6 +131,8 @@ plugins:
     layout:
       position: right
       priority: 10
+    options:
+      showTags: false
   - source: "@quartz-community/search"
     enabled: true
     layout:
@@ -138,17 +142,19 @@ plugins:
       groupOptions:
         grow: true
   - source: "@quartz-community/backlinks"
-    enabled: true
+    enabled: false
     layout:
       position: right
       priority: 50
-  - source: "@quartz-community/article-title"
+  - source: github:WhoAmI-WhereAmI/quartz-article-title
     enabled: true
     layout:
       position: beforeBody
       priority: 10
   - source: "@quartz-community/content-meta"
     enabled: true
+    options:
+      showReadingTime: false
     layout:
       position: beforeBody
       priority: 20
@@ -180,16 +186,25 @@ plugins:
       position: beforeBody
       priority: 5
       condition: not-index
-  - source: "@quartz-community/comments"
-    enabled: false
+    options:
+      showCurrentPage: false
+  - source: github:WhoAmI-WhereAmI/quartz-comments
+    enabled: true
     options:
       provider: giscus
-      options: {}
+      options:
+        repo: WhoAmI-WhereAmI/giscus_comments
+        repoId: R_kgDON0qG6A
+        category: Announcements
+        categoryId: DIC_kwDON0qG6M4CmrZ9
+        mapping: title
+        reactionsEnabled: false
+        optIn: true
     layout:
       position: afterBody
       priority: 10
   - source: "@quartz-community/footer"
-    enabled: true
+    enabled: false
     options:
       links:
         GitHub: https://github.com/jackyzha0/quartz
@@ -208,7 +223,7 @@ plugins:
       priority: 25
       display: mobile-only
   - source: "@quartz-community/bases-page"
-    enabled: true
+    enabled: false
     options: {}
     order: 50
   - source: "@quartz-community/note-properties"
@@ -220,7 +235,7 @@ plugins:
         - tags
         - aliases
       excludedProperties: []
-      hidePropertiesView: false
+      hidePropertiesView: true
     order: 5
     layout:
       position: beforeBody
