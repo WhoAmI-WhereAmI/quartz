@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "plugins": {
+    "quartz-article-title": {
+      "source": "github:WhoAmI-WhereAmI/quartz-article-title",
+      "resolved": "https://github.com/WhoAmI-WhereAmI/quartz-article-title.git",
+      "commit": "d92de8bb3eb334fdaa359a0daa62b3bbe2409a80",
+      "installedAt": "2026-11-23T04:46:44.474Z"
+    }
+  }
+}
